@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-02
+
+1. 隐藏原有 Header 下拉二级菜单
+2. 重做了新的 Header 下拉二级菜单弹出，美化展示和交互
+
 ## [1.4.2] - 2026-11-24
 
 1. 修复 Greasy Fork 自动发布流程，推送新版脚本时将当版更新说明同步到「历史」。
