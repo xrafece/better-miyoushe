@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Better Miyoushe
 // @namespace    http://xrafece.com
-// @version      1.4.2
+// @version      1.5.0
 // @author       Xrafece
 // @description  Make Miyoushe Great Again 美化米游社页面，让米游社再次伟大！！！
 // @icon         https://img-static.mihoyo.com/favicon.ico
@@ -15,7 +15,7 @@
 // @grant        GM_registerMenuCommand
 // ==/UserScript==
 
-(i=>{if(typeof GM_addStyle=="function"){GM_addStyle(i);return}const e=document.createElement("style");e.textContent=i,document.head.append(e)})(' /*! tailwindcss v4.0.14 | MIT License | https://tailwindcss.com */@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-white:#fff;--spacing:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-font-feature-settings:var(--font-sans--font-feature-settings);--default-font-variation-settings:var(--font-sans--font-variation-settings);--default-mono-font-family:var(--font-mono);--default-mono-font-feature-settings:var(--font-mono--font-feature-settings);--default-mono-font-variation-settings:var(--font-mono--font-variation-settings)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}body{line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1;color:color-mix(in oklab,currentColor 50%,transparent)}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){-webkit-appearance:button;-moz-appearance:button;appearance:button}::file-selector-button{-webkit-appearance:button;-moz-appearance:button;appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.pointer-events-none{pointer-events:none}.absolute{position:absolute}.fixed{position:fixed}.top-1\\/2{top:50%}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.container{width:100%}@media (width>=40rem){.container{max-width:40rem}}@media (width>=48rem){.container{max-width:48rem}}@media (width>=64rem){.container{max-width:64rem}}@media (width>=80rem){.container{max-width:80rem}}@media (width>=96rem){.container{max-width:96rem}}.block{display:block}.contents{display:contents}.flex{display:flex}.h-\\[9px\\]{height:9px}.h-\\[18px\\]{height:18px}.h-\\[40px\\]{height:40px}.h-full{height:100%}.w-\\[9px\\]{width:9px}.w-\\[12px\\]{width:12px}.w-\\[40px\\]{width:40px}.w-full{width:100%}.-translate-y-1\\/2{--tw-translate-y: -50% ;translate:var(--tw-translate-x)var(--tw-translate-y)}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.items-center{align-items:center}.justify-center{justify-content:center}.rounded-lg{border-radius:var(--radius-lg)}.rounded-l-md{border-top-left-radius:var(--radius-md);border-bottom-left-radius:var(--radius-md)}.border-none{--tw-border-style:none;border-style:none}.bg-\\[\\#00AEEC\\]{background-color:#00aeec}.bg-transparent{background-color:#0000}.p-0{padding:calc(var(--spacing)*0)}.text-white{color:var(--color-white)}.opacity-0{opacity:0}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.group-hover\\/drag\\:opacity-100:is(:where(.group\\/drag):hover *){opacity:1}.hover\\:bg-\\[\\#00AEEC\\]:hover{background-color:#00aeec}.hover\\:text-white:hover{color:var(--color-white)}}.active\\:cursor-grabbing:active{cursor:grabbing}}#make-miyoushe-great-again .el-table .cell{padding:0}#make-miyoushe-great-again .star-5{background-color:#e8d8bb}#make-miyoushe-great-again .star-4{background-color:#cbb4de}#make-miyoushe-great-again .star-3{background-color:#b6c0df}.weapon-filter img,.character-filter img{display:inline}.header{background-color:#3d2985}.mhy-qrcode-top-card,.mhy-ad-container{display:none}.mhy-rocket{bottom:110px!important}.fixed_side.mhy-qrcode-bottom-card{display:none}.mhy-home__post-wrp{display:none!important}.mhy-side-section{display:none}.mhy-side-section.game-tool{display:block}.mhy-article-page-author{top:92px!important}.mhy-home .mhy-layout__main{width:1000px}.mhy-home .mhy-layout__sub{position:absolute;left:820px}@media screen and (width>=1200px){.mhy-home .mhy-layout__sub{position:absolute;left:calc(220px + 50%)}}.mhy-home .fixed_side.mhy-layout__sub_fixed-side>div:first-child{height:0!important;display:none!important}.mhy-home .is-fixed{position:static!important}:is(.mhy-forum,.mhy-home) .mhy-article-list__body{flex-wrap:wrap;display:flex}:is(.mhy-forum,.mhy-home) .mhy-article-card{width:50%;overflow:hidden}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__content{white-space:normal;float:botton}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__img{width:440px;height:204px}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__video{width:440px;height:248px;position:relative}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__preview>div:nth-child(2),:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__preview>div:nth-child(3){display:none}:is(.mhy-forum,.mhy-home) .mhy-activity-card,:is(.mhy-forum,.mhy-home) .mhy-news-card{width:100%}.mhy-forum .mhy-layout__main{width:880px}.mhy-forum .mhy-article-card .mhy-article-card__img{width:380px;height:170px}.mhy-forum .mhy-article-card .mhy-article-card__video{width:380px;height:214px}.mhy-forum .mhy-layout__sub,.mhy-forum .mhy-layout__sub .fixed_side{width:90px}.mhy-forum .mhy-side-section.game-tool{width:90px;height:570px;margin-top:0;display:block}.mhy-forum .game-tool .game-tool-info .tools_max_height{height:518px}.mhy-forum .game-tool .game-tool-info_max{flex-direction:column;place-content:center flex-start;align-items:center}.mhy-forum .game-tool .game-tool-info_max .game-tool-info_max_info{margin-left:0}.mhy-forum .is-fixed{width:90px!important;top:140px!important}.mhy-forum.mhy-guide-forum .mhy-layout__main{padding-top:70px}.mhy-forum.mhy-guide-forum .mhy-guide-search__form{width:1000px;left:-910px}.mhy-forum.mhy-guide-forum input{background-color:#fff}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-img-article-card{width:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-img-article-card .mhy-img-article-card__img{width:280px;height:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-article-list__body{padding-top:440px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking{width:880px;display:block;position:relative;top:-590px;left:-910px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body{padding:0;display:flex}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card:nth-child(4){display:none}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card{border-top:none;border-left:1px solid #ebebeb;border-right:1px solid #ebebeb;flex-direction:column;flex-shrink:0;width:280px;min-width:280px;margin:0 20px 0 0;padding:0}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-router-link{width:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__img{width:280px;height:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__rank{bottom:7px;right:9px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info{width:280px;height:52px;margin:10px 0;display:flex}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__top{text-overflow:ellipsis;white-space:nowrap;width:190px;height:auto;margin-left:10px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__user{margin-top:6px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__title{text-overflow:ellipsis;width:260px;display:block}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__flex{flex-direction:column-reverse}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-img-article-card{width:280px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-img-article-card .mhy-img-article-card__img{width:280px;height:280px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-image-forum__4col .mhy-img-article-card{width:235px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-image-forum__4col .mhy-img-article-card .mhy-img-article-card__img{width:235px;height:235px}.mhy-layout.mhy-main-page.mhy-article-page.mhy-video-page .mhy-side-section{display:block!important}.bbs-qr{display:none!important}@media only screen and (width>=900px){.mhy-map .leaflet-control-zoomslider{transform:translate(-.1rem)}}.home__bbs .home__bbs-recommend.home__bbs-recommend--has-more,.home__bbs .home__bbs-recommend.home__bbs-recommend{display:none}.header__logo>img{display:inline!important}@media only screen and (width>=900px){.home__aside .announcement-mask,.home__aside .home__map-btn--pc,.home__aside .home-channel,.home-block,.home__position--id-190 .home-channel__right,.summon .summon-aside{display:none!important}.home__aside .home__bbs .home__back-top{position:fixed;bottom:91px;right:37px;display:none!important}.home__banner{width:100%!important;height:300px!important}.home__map{width:100%!important}.summon{margin-top:260px!important}.summon .summon-content{width:1200px!important}.kingkong-16-item--pc{margin-right:4px;width:186px!important}.position-list{margin-right:0}.collection-bg{width:50%!important;margin:auto!important;padding-right:40px!important}.footer--home,.footer--summon{width:1200px!important}}.mhy-bbs-app-header{display:none}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page){width:1300px}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main{width:1000px}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-image .ql-image-box{width:100%!important;height:auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-image .ql-image-box img{object-fit:cover;display:block;width:auto!important;max-width:100%!important;height:auto!important;margin:0 auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container :nth-child(1 of.ql-image) .ql-image-box img{width:100%!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .mhy-vod{width:100%!important;height:auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-link-card .mhy-link-card.card-mall{width:792px!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-article-actions{margin-left:-760px}@media (width<=1592px){.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-article-actions{margin-left:0;left:0}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0} ');
+(e=>{if(typeof GM_addStyle=="function"){GM_addStyle(e);return}const t=document.createElement("style");t.textContent=e,document.head.append(t)})(' /*! tailwindcss v4.0.14 | MIT License | https://tailwindcss.com */@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-white:#fff;--spacing:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-font-feature-settings:var(--font-sans--font-feature-settings);--default-font-variation-settings:var(--font-sans--font-variation-settings);--default-mono-font-family:var(--font-mono);--default-mono-font-feature-settings:var(--font-mono--font-feature-settings);--default-mono-font-variation-settings:var(--font-mono--font-variation-settings)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}body{line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1;color:color-mix(in oklab,currentColor 50%,transparent)}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){-webkit-appearance:button;-moz-appearance:button;appearance:button}::file-selector-button{-webkit-appearance:button;-moz-appearance:button;appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.pointer-events-none{pointer-events:none}.absolute{position:absolute}.fixed{position:fixed}.top-1\\/2{top:50%}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.container{width:100%}@media (width>=40rem){.container{max-width:40rem}}@media (width>=48rem){.container{max-width:48rem}}@media (width>=64rem){.container{max-width:64rem}}@media (width>=80rem){.container{max-width:80rem}}@media (width>=96rem){.container{max-width:96rem}}.block{display:block}.contents{display:contents}.flex{display:flex}.h-\\[9px\\]{height:9px}.h-\\[18px\\]{height:18px}.h-\\[40px\\]{height:40px}.h-full{height:100%}.w-\\[9px\\]{width:9px}.w-\\[12px\\]{width:12px}.w-\\[40px\\]{width:40px}.w-full{width:100%}.-translate-y-1\\/2{--tw-translate-y: -50% ;translate:var(--tw-translate-x)var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x)var(--tw-rotate-y)var(--tw-rotate-z)var(--tw-skew-x)var(--tw-skew-y)}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.rounded-lg{border-radius:var(--radius-lg)}.rounded-l-md{border-top-left-radius:var(--radius-md);border-bottom-left-radius:var(--radius-md)}.border{border-style:var(--tw-border-style);border-width:1px}.border-none{--tw-border-style:none;border-style:none}.bg-\\[\\#00AEEC\\]{background-color:#00aeec}.bg-transparent{background-color:#0000}.p-0{padding:calc(var(--spacing)*0)}.text-white{color:var(--color-white)}.opacity-0{opacity:0}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.group-hover\\/drag\\:opacity-100:is(:where(.group\\/drag):hover *){opacity:1}.hover\\:bg-\\[\\#00AEEC\\]:hover{background-color:#00aeec}.hover\\:text-white:hover{color:var(--color-white)}}.active\\:cursor-grabbing:active{cursor:grabbing}}.header__game--show,.header__navitem--show{display:none!important}#make-miyoushe-great-again .el-table .cell{padding:0}#make-miyoushe-great-again .star-5{background-color:#e8d8bb}#make-miyoushe-great-again .star-4{background-color:#cbb4de}#make-miyoushe-great-again .star-3{background-color:#b6c0df}.weapon-filter img,.character-filter img{display:inline}.header{background-color:#3d2985}.mhy-qrcode-top-card,.mhy-ad-container{display:none}.mhy-rocket{bottom:110px!important}.fixed_side.mhy-qrcode-bottom-card{display:none}.mhy-home__post-wrp{display:none!important}.mhy-side-section{display:none}.mhy-side-section.game-tool{display:block}.mhy-article-page-author{top:92px!important}.mhy-home .mhy-layout__main{width:1000px}.mhy-home .mhy-layout__sub{position:absolute;left:820px}@media screen and (width>=1200px){.mhy-home .mhy-layout__sub{position:absolute;left:calc(220px + 50%)}}.mhy-home .fixed_side.mhy-layout__sub_fixed-side>div:first-child{height:0!important;display:none!important}.mhy-home .is-fixed{position:static!important}:is(.mhy-forum,.mhy-home) .mhy-article-list__body{flex-wrap:wrap;display:flex}:is(.mhy-forum,.mhy-home) .mhy-article-card{width:50%;overflow:hidden}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__content{white-space:normal;float:botton}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__img{width:440px;height:204px}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__video{width:440px;height:248px;position:relative}:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__preview>div:nth-child(2),:is(.mhy-forum,.mhy-home) .mhy-article-card .mhy-article-card__preview>div:nth-child(3){display:none}:is(.mhy-forum,.mhy-home) .mhy-activity-card,:is(.mhy-forum,.mhy-home) .mhy-news-card{width:100%}.mhy-forum .mhy-layout__main{width:880px}.mhy-forum .mhy-article-card .mhy-article-card__img{width:380px;height:170px}.mhy-forum .mhy-article-card .mhy-article-card__video{width:380px;height:214px}.mhy-forum .mhy-layout__sub,.mhy-forum .mhy-layout__sub .fixed_side{width:90px}.mhy-forum .mhy-side-section.game-tool{width:90px;height:570px;margin-top:0;display:block}.mhy-forum .game-tool .game-tool-info .tools_max_height{height:518px}.mhy-forum .game-tool .game-tool-info_max{flex-direction:column;place-content:center flex-start;align-items:center}.mhy-forum .game-tool .game-tool-info_max .game-tool-info_max_info{margin-left:0}.mhy-forum .is-fixed{width:90px!important;top:140px!important}.mhy-forum.mhy-guide-forum .mhy-layout__main{padding-top:70px}.mhy-forum.mhy-guide-forum .mhy-guide-search__form{width:1000px;left:-910px}.mhy-forum.mhy-guide-forum input{background-color:#fff}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-img-article-card{width:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-img-article-card .mhy-img-article-card__img{width:280px;height:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-article-list__body{padding-top:440px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking{width:880px;display:block;position:relative;top:-590px;left:-910px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body{padding:0;display:flex}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card:nth-child(4){display:none}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card{border-top:none;border-left:1px solid #ebebeb;border-right:1px solid #ebebeb;flex-direction:column;flex-shrink:0;width:280px;min-width:280px;margin:0 20px 0 0;padding:0}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-router-link{width:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__img{width:280px;height:280px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__rank{bottom:7px;right:9px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info{width:280px;height:52px;margin:10px 0;display:flex}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__top{text-overflow:ellipsis;white-space:nowrap;width:190px;height:auto;margin-left:10px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__user{margin-top:6px}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__title{text-overflow:ellipsis;width:260px;display:block}.mhy-theme-ys .mhy-forum.mhy-image-forum .mhy-side-section.mhy-image-forum__ranking .mhy-side-section__body .mhy-img-ranking-card .mhy-img-ranking-card__info .mhy-img-ranking-card__flex{flex-direction:column-reverse}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-img-article-card{width:280px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-img-article-card .mhy-img-article-card__img{width:280px;height:280px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-image-forum__4col .mhy-img-article-card{width:235px}div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum .mhy-image-forum__4col .mhy-img-article-card .mhy-img-article-card__img{width:235px;height:235px}.mhy-layout.mhy-main-page.mhy-article-page.mhy-video-page .mhy-side-section{display:block!important}.bbs-qr{display:none!important}@media only screen and (width>=900px){.mhy-map .leaflet-control-zoomslider{transform:translate(-.1rem)}}.home__bbs .home__bbs-recommend.home__bbs-recommend--has-more,.home__bbs .home__bbs-recommend.home__bbs-recommend{display:none}.header__logo>img{display:inline!important}@media only screen and (width>=900px){.home__aside .announcement-mask,.home__aside .home__map-btn--pc,.home__aside .home-channel,.home-block,.home__position--id-190 .home-channel__right,.summon .summon-aside{display:none!important}.home__aside .home__bbs .home__back-top{position:fixed;bottom:91px;right:37px;display:none!important}.home__banner{width:100%!important;height:300px!important}.home__map{width:100%!important}.summon{margin-top:260px!important}.summon .summon-content{width:1200px!important}.kingkong-16-item--pc{margin-right:4px;width:186px!important}.position-list{margin-right:0}.collection-bg{width:50%!important;margin:auto!important;padding-right:40px!important}.footer--home,.footer--summon{width:1200px!important}}.mhy-bbs-app-header{display:none}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page){width:1300px}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main{width:1000px}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-image .ql-image-box{width:100%!important;height:auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-image .ql-image-box img{object-fit:cover;display:block;width:auto!important;max-width:100%!important;height:auto!important;margin:0 auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container :nth-child(1 of.ql-image) .ql-image-box img{width:100%!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .mhy-vod{width:100%!important;height:auto!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-layout__main .mhy-article-page__main.mhy-container .ql-link-card .mhy-link-card.card-mall{width:792px!important}.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-article-actions{margin-left:-760px}@media (width<=1592px){.mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) .mhy-article-actions{margin-left:0;left:0}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false;initial-value:rotateX(0)}@property --tw-rotate-y{syntax:"*";inherits:false;initial-value:rotateY(0)}@property --tw-rotate-z{syntax:"*";inherits:false;initial-value:rotateZ(0)}@property --tw-skew-x{syntax:"*";inherits:false;initial-value:skewX(0)}@property --tw-skew-y{syntax:"*";inherits:false;initial-value:skewY(0)}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}.bm-mega[data-v-d9162191]{position:fixed;top:62px;left:50%;width:1200px;max-width:calc(100vw - 32px);padding:24px 26px 22px;border:1px solid rgba(61,41,133,.08);border-top:0;border-radius:0 0 18px 18px;background:#fff;box-shadow:0 26px 70px #140e322e;transform:translate(-50%);z-index:1001;box-sizing:border-box}.bm-mega[data-v-d9162191],.bm-mega[data-v-d9162191] *{box-sizing:border-box}.bm-mega[data-v-d9162191] :where(button){margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.bm-mega__games-wrap[data-v-d9162191]{position:relative}.bm-mega__games[data-v-d9162191]{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 0 8px;scrollbar-width:none;-ms-overflow-style:none}.bm-mega__games[data-v-d9162191]::-webkit-scrollbar{display:none}.bm-scroll-hit[data-v-d9162191]{position:absolute;top:0;bottom:0;z-index:2;width:59px;display:flex;align-items:center;justify-content:center;padding:0;border:0;cursor:pointer}.bm-scroll-hit--left[data-v-d9162191]{left:0}.bm-scroll-hit--right[data-v-d9162191]{right:0}.bm-scroll-hit--left[data-v-d9162191]:before,.bm-scroll-hit--right[data-v-d9162191]:before{content:"";position:absolute;top:0;bottom:0;width:85px;pointer-events:none}.bm-scroll-hit--left[data-v-d9162191]:before{left:-26px;background:linear-gradient(90deg,#fff,#ffffffe6 30%,#fff6 68%,#fff0)}.bm-scroll-hit--right[data-v-d9162191]:before{right:-26px;background:linear-gradient(270deg,#fff,#ffffffe6 30%,#fff6 68%,#fff0)}.bm-scroll-arrow[data-v-d9162191]{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding-bottom:2px;border:1px solid #e6e0f5;border-radius:50%;background:#fff;color:#3d2985;font-size:20px;line-height:1;box-shadow:0 4px 12px #3d298524}.bm-scroll-hit:hover .bm-scroll-arrow[data-v-d9162191]{border-color:#d9d0f5;background:#f3efff}.bm-card[data-v-d9162191]{position:relative;flex:0 0 118px;width:118px;min-height:118px;padding:14px 5px 12px;border:1px solid #efeaf9;border-radius:14px;background:#fbfaff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease}.bm-card.is-active[data-v-d9162191]{background:#f7f4ff;border-color:#cfc4f5;transform:translateY(-2px)}.bm-card.is-current[data-v-d9162191]{background:#f3efff;border-color:#8b7bd8;box-shadow:inset 0 0 0 1px #8b7bd8}.bm-card.is-current[data-v-d9162191]:after{content:"\u5F53\u524D";position:absolute;top:8px;right:8px;padding:3px 5px;border-radius:6px;background:#e7e0ff;color:#6b57c9;font-size:10px;line-height:1}.bm-card__icon[data-v-d9162191]{width:54px;height:54px;border-radius:13px;object-fit:cover;background:#f4f1fa;flex:0 0 auto}.bm-card__icon--fallback[data-v-d9162191]{display:flex;align-items:center;justify-content:center;color:#3d2985;font-size:24px;font-weight:700}.bm-card__name[data-v-d9162191]{max-width:100%;overflow:hidden;color:#2a2438;font-size:14px;line-height:1.2;text-align:center;text-overflow:ellipsis;white-space:nowrap}.bm-mega__forums[data-v-d9162191]{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid #ece8f5}.bm-mega__accent[data-v-d9162191]{flex:0 0 auto;width:3px;height:20px;border-radius:2px;background:#6b57c9}.bm-mega__source[data-v-d9162191]{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:4px 9px;border-radius:8px;background:#f3efff;white-space:nowrap}.bm-mega__source-icon[data-v-d9162191]{width:18px;height:18px;border-radius:6px;object-fit:cover;background:#ece6ff;flex:0 0 auto}.bm-mega__source-icon--fallback[data-v-d9162191]{display:flex;align-items:center;justify-content:center;color:#3d2985;font-size:11px;font-weight:700}.bm-mega__source-name[data-v-d9162191]{color:#4b3f72;font-size:13px;font-weight:500}.bm-mega__source-kind[data-v-d9162191]{color:#9b95a9;font-size:12px}.bm-mega__divider[data-v-d9162191]{flex:0 0 auto;width:1px;height:18px;background:#e6e0f5}.bm-mega__forum-list[data-v-d9162191]{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:none;-ms-overflow-style:none}.bm-mega__forum-list[data-v-d9162191]::-webkit-scrollbar{display:none}.bm-forum[data-v-d9162191]{flex:0 0 auto;height:34px;padding:0 15px;border-radius:999px;background:#f7f5ff;color:#4b3f72;font-size:14px;white-space:nowrap;transition:background-color .15s ease,color .15s ease}.bm-forum[data-v-d9162191]:hover{background:#ece6ff;color:#3d2985}.bm-mega__empty[data-v-d9162191]{color:#9b95a9;font-size:14px}.bm-drop-enter-active[data-v-d9162191],.bm-drop-leave-active[data-v-d9162191]{transition:opacity .18s ease,transform .18s ease}.bm-drop-enter-from[data-v-d9162191],.bm-drop-leave-to[data-v-d9162191]{opacity:0;transform:translate(-50%) translateY(-6px)}@media (max-width: 760px){.bm-mega[data-v-d9162191]{padding:18px}} ');
 
 (function (vue, pinia) {
   'use strict';
@@ -23,6 +23,494 @@
   var __defProp = Object.defineProperty;
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+  const GAME_ORDER = ["ys", "sr", "zzz", "planet", "hna", "bh3", "bh2", "wd", "dby"];
+  const headerState = vue.reactive({
+    ready: false,
+    title: "",
+    logo: "",
+    appType: "",
+    games: [],
+    nav: [],
+    currentForums: [],
+    isLogin: false,
+    nickname: "",
+    avatar: "",
+    uid: "",
+    noticeCount: 0,
+    noticeDot: false
+  });
+  const STATIC_LOGOS = {
+    ys: "https://upload-bbs.mihoyo.com/game/ys/app_icon.png",
+    zzz: "https://upload-bbs.mihoyo.com/game/zzz/app_icon.png",
+    bh3: "https://upload-bbs.mihoyo.com/game/bh3/app_icon.png",
+    bh2: "https://upload-bbs.mihoyo.com/game/bh2/app_icon.png",
+    wd: "https://upload-bbs.mihoyo.com/game/wd/app_icon.png",
+    dby: "https://upload-bbs.mihoyo.com/game/dby/app_icon.png"
+  };
+  let headerVm;
+  let started = false;
+  const normalizeLink = (link) => {
+    const value = `${link ?? ""}`.trim();
+    if (!value || value === "undefined" || value === "null" || value === "#" || value === "/undefined") {
+      return "";
+    }
+    if (value.startsWith("//")) {
+      return `https:${value}`;
+    }
+    if (/^https?:/i.test(value)) {
+      return value;
+    }
+    return value.startsWith("/") ? value : `/${value}`;
+  };
+  const toForums = (list) => {
+    if (!Array.isArray(list)) {
+      return [];
+    }
+    return list.map((item) => ({
+      id: item == null ? void 0 : item.id,
+      name: `${(item == null ? void 0 : item.name) ?? ""}`.trim(),
+      link: normalizeLink(item == null ? void 0 : item.link)
+    })).filter((item) => item.name && item.link);
+  };
+  const getAppType = () => {
+    var _a, _b;
+    return `${(headerVm == null ? void 0 : headerVm.appType) ?? ((_b = (_a = headerVm == null ? void 0 : headerVm.$store) == null ? void 0 : _a.state) == null ? void 0 : _b.appType) ?? ""}`;
+  };
+  const sync = () => {
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    if (!headerVm) {
+      return;
+    }
+    const vm = headerVm;
+    const appType = getAppType();
+    headerState.ready = true;
+    headerState.title = `${vm.title ?? ""}`;
+    headerState.logo = ((_a = document.querySelector(".header__logo img")) == null ? void 0 : _a.src) ?? "";
+    headerState.appType = appType;
+    headerState.nav = toForums(vm.navList);
+    const rawForums = appType ? (_b = vm.forumListMap) == null ? void 0 : _b[appType] : void 0;
+    headerState.currentForums = rawForums && typeof vm.formatForums === "function" ? toForums(vm.formatForums(rawForums, appType)) : [];
+    const currentGame = {
+      appType,
+      name: `${vm.title ?? ""}` || appType,
+      logo: `${((_c = vm.gameIcons) == null ? void 0 : _c[appType]) ?? STATIC_LOGOS[appType] ?? ""}`,
+      forums: headerState.currentForums
+    };
+    const gameMap = /* @__PURE__ */ new Map();
+    if (Array.isArray(vm.gameList)) {
+      for (const game of vm.gameList) {
+        const item = {
+          appType: `${(game == null ? void 0 : game.appType) ?? ""}`,
+          name: `${(game == null ? void 0 : game.name) ?? ""}`,
+          logo: `${(game == null ? void 0 : game.logo) ?? ""}`,
+          forums: toForums(game == null ? void 0 : game.forums)
+        };
+        if (item.appType && item.name) {
+          gameMap.set(item.appType, item);
+        }
+      }
+    }
+    const games = [];
+    for (const type of GAME_ORDER) {
+      if (type === appType) {
+        games.push(currentGame);
+        continue;
+      }
+      const game = gameMap.get(type);
+      if (game) {
+        games.push(game);
+      }
+    }
+    for (const game of gameMap.values()) {
+      if (game.appType !== appType && !games.some((item) => item.appType === game.appType)) {
+        games.push(game);
+      }
+    }
+    if (appType && !games.some((item) => item.appType === appType)) {
+      games.unshift(currentGame);
+    }
+    headerState.games = games;
+    headerState.isLogin = Boolean(vm.isLogin);
+    headerState.nickname = `${((_d = vm.accountInfo) == null ? void 0 : _d.nickname) ?? ""}`;
+    headerState.avatar = `${((_e = vm.accountInfo) == null ? void 0 : _e.avatar_url) ?? ""}`;
+    headerState.uid = `${((_f = vm.accountInfo) == null ? void 0 : _f.uid) ?? ""}`;
+    headerState.noticeCount = Number(((_g = vm.countTip) == null ? void 0 : _g.num) ?? 0) || 0;
+    headerState.noticeDot = Boolean((_h = vm.countTip) == null ? void 0 : _h.dot);
+  };
+  const watchVm = () => {
+    const vm = headerVm;
+    if (!(vm == null ? void 0 : vm.$watch)) {
+      return;
+    }
+    const watch2 = (getter, deep = true) => vm.$watch(getter, sync, { deep });
+    watch2(() => vm.title, false);
+    watch2(() => vm.gameList);
+    watch2(() => vm.gameIcons);
+    watch2(() => vm.navList);
+    watch2(() => vm.forumListMap);
+    watch2(() => vm.appType);
+    watch2(() => vm.isLogin, false);
+    watch2(() => vm.accountInfo);
+    watch2(() => vm.noticeInfo);
+  };
+  const initHeaderBridge = () => {
+    if (started) {
+      return;
+    }
+    started = true;
+    if (location.host !== "www.miyoushe.com") {
+      return;
+    }
+    const start = (attempt = 0) => {
+      var _a;
+      if (headerVm) {
+        return;
+      }
+      const header = document.querySelector(".header");
+      const vm = header == null ? void 0 : header.__vue__;
+      if (((_a = vm == null ? void 0 : vm._computedWatchers) == null ? void 0 : _a.gameList) && typeof vm.$watch === "function") {
+        headerVm = vm;
+        sync();
+        watchVm();
+        if (!headerState.logo) {
+          window.setTimeout(sync, 300);
+        }
+        return;
+      }
+      if (attempt > 100) {
+        console.warn("[Better Miyoushe] 没有找到原 header 的 Vue 实例，自定义导航暂不可用");
+        return;
+      }
+      window.setTimeout(() => start(attempt + 1), 200);
+    };
+    start();
+  };
+  const isExternalLink = (link) => /^(https?:)?\/\//i.test(link);
+  const headerGo = (link) => {
+    const value = normalizeLink(link);
+    if (!value) {
+      return;
+    }
+    if (isExternalLink(value)) {
+      window.open(value, "_blank", "noopener");
+      return;
+    }
+    const router = headerVm == null ? void 0 : headerVm.$router;
+    if (!(router == null ? void 0 : router.push)) {
+      return;
+    }
+    const result = router.push(value);
+    if (result && typeof result.catch === "function") {
+      result.catch(() => {
+      });
+    }
+  };
+  const headerOpenForum = (forum, appType) => {
+    const link = normalizeLink(forum == null ? void 0 : forum.link);
+    if (!link) {
+      return;
+    }
+    const type = `${appType ?? ""}`.trim();
+    if (link.startsWith("/home/")) {
+      if (!type) {
+        return;
+      }
+      headerGo(`/${type}${link}`);
+      return;
+    }
+    if (link === "/") {
+      headerGo(type ? `/${type}/` : "/");
+      return;
+    }
+    headerGo(link);
+  };
+  const headerChangeGame = (appType) => {
+    const type = `${appType ?? ""}`.trim();
+    if (!type || type === "undefined" || type === "null") {
+      return;
+    }
+    if (typeof (headerVm == null ? void 0 : headerVm.changeGame) === "function") {
+      headerVm.changeGame(type);
+      return;
+    }
+    headerGo(`/${type}/`);
+  };
+  const _hoisted_1$1 = { class: "bm-mega__games-wrap" };
+  const _hoisted_2 = ["onMouseenter", "onClick"];
+  const _hoisted_3 = ["src"];
+  const _hoisted_4 = {
+    key: 1,
+    class: "bm-card__icon bm-card__icon--fallback"
+  };
+  const _hoisted_5 = { class: "bm-card__name" };
+  const _hoisted_6 = { class: "bm-mega__forums" };
+  const _hoisted_7 = { class: "bm-mega__source" };
+  const _hoisted_8 = ["src"];
+  const _hoisted_9 = {
+    key: 1,
+    class: "bm-mega__source-icon bm-mega__source-icon--fallback"
+  };
+  const _hoisted_10 = { class: "bm-mega__source-name" };
+  const _hoisted_11 = { class: "bm-mega__source-kind" };
+  const _hoisted_12 = {
+    key: 0,
+    class: "bm-mega__forum-list"
+  };
+  const _hoisted_13 = ["onClick"];
+  const _hoisted_14 = {
+    key: 1,
+    class: "bm-mega__empty"
+  };
+  const _sfc_main$2 = /* @__PURE__ */ vue.defineComponent({
+    __name: "MegaMenu",
+    setup(__props) {
+      const enabled = location.host === "www.miyoushe.com";
+      const menuOpen = vue.ref(false);
+      const activeGame = vue.ref(null);
+      const openSource = vue.ref("game");
+      const lockCardHover = vue.ref(false);
+      const gamesRow = vue.ref(null);
+      const canScrollLeft = vue.ref(false);
+      const canScrollRight = vue.ref(false);
+      let closeTimer;
+      const forums = vue.computed(() => activeGame.value ? activeGame.value.forums : headerState.currentForums);
+      const currentGame = vue.computed(
+        () => headerState.games.find((game) => game.appType === headerState.appType) ?? null
+      );
+      const sourceGame = vue.computed(() => activeGame.value ?? currentGame.value);
+      const sourceKind = vue.computed(() => openSource.value === "more" ? "更多版块" : "版块");
+      const clearClose = () => {
+        if (closeTimer) {
+          window.clearTimeout(closeTimer);
+          closeTimer = void 0;
+        }
+      };
+      const openMenu = (source) => {
+        clearClose();
+        openSource.value = source;
+        lockCardHover.value = source === "more";
+        menuOpen.value = true;
+        activeGame.value = null;
+      };
+      const scheduleClose = () => {
+        clearClose();
+        closeTimer = window.setTimeout(() => {
+          menuOpen.value = false;
+          activeGame.value = null;
+        }, 120);
+      };
+      const cancelClose = () => {
+        clearClose();
+      };
+      const switchGame = (game) => {
+        menuOpen.value = false;
+        activeGame.value = null;
+        if (game.appType === headerState.appType) {
+          return;
+        }
+        headerChangeGame(game.appType);
+      };
+      const onGameEnter = (game) => {
+        if (lockCardHover.value) {
+          return;
+        }
+        activeGame.value = game;
+      };
+      const selectForum = (forum) => {
+        var _a;
+        headerOpenForum(forum, ((_a = activeGame.value) == null ? void 0 : _a.appType) || headerState.appType);
+        menuOpen.value = false;
+        activeGame.value = null;
+      };
+      const updateScroll = () => {
+        const el = gamesRow.value;
+        if (!el) {
+          canScrollLeft.value = false;
+          canScrollRight.value = false;
+          return;
+        }
+        const max = el.scrollWidth - el.clientWidth;
+        canScrollLeft.value = el.scrollLeft > 1;
+        canScrollRight.value = el.scrollLeft < max - 1;
+      };
+      const scrollGames = (direction) => {
+        const el = gamesRow.value;
+        if (!el) {
+          return;
+        }
+        el.scrollTo({
+          left: direction === "left" ? 0 : el.scrollWidth,
+          behavior: "smooth"
+        });
+      };
+      vue.watch(menuOpen, (open) => {
+        if (open) {
+          vue.nextTick(updateScroll);
+        }
+      });
+      vue.watch(
+        () => headerState.games,
+        () => vue.nextTick(updateScroll)
+      );
+      const onMouseOver = (event) => {
+        const target = event.target;
+        if (target == null ? void 0 : target.closest(".header__navitemmore")) {
+          openMenu("more");
+          return;
+        }
+        if (target == null ? void 0 : target.closest(".header__logo__container")) {
+          openMenu("game");
+        }
+      };
+      const onMouseOut = (event) => {
+        const target = event.target;
+        if (!(target == null ? void 0 : target.closest(".header__logo__container, .header__navitemmore"))) {
+          return;
+        }
+        const related = event.relatedTarget;
+        if (related == null ? void 0 : related.closest(".bm-mega")) {
+          return;
+        }
+        scheduleClose();
+      };
+      const onClick = (event) => {
+        const target = event.target;
+        if (target == null ? void 0 : target.closest(".header__navitemmore")) {
+          event.preventDefault();
+          event.stopPropagation();
+          openMenu("more");
+          return;
+        }
+        if (target == null ? void 0 : target.closest(".header__title")) {
+          event.preventDefault();
+          event.stopPropagation();
+          openMenu("game");
+          return;
+        }
+        if (menuOpen.value && !(target == null ? void 0 : target.closest(".bm-mega"))) {
+          menuOpen.value = false;
+          activeGame.value = null;
+        }
+      };
+      vue.onMounted(() => {
+        if (!enabled) {
+          return;
+        }
+        initHeaderBridge();
+        document.addEventListener("mouseover", onMouseOver, true);
+        document.addEventListener("mouseout", onMouseOut, true);
+        document.addEventListener("click", onClick, true);
+        window.addEventListener("resize", updateScroll);
+        vue.nextTick(updateScroll);
+      });
+      vue.onBeforeUnmount(() => {
+        clearClose();
+        document.removeEventListener("mouseover", onMouseOver, true);
+        document.removeEventListener("mouseout", onMouseOut, true);
+        document.removeEventListener("click", onClick, true);
+        window.removeEventListener("resize", updateScroll);
+      });
+      return (_ctx, _cache) => {
+        return vue.openBlock(), vue.createBlock(vue.Transition, { name: "bm-drop" }, {
+          default: vue.withCtx(() => {
+            var _a, _b, _c, _d;
+            return [
+              enabled ? vue.withDirectives((vue.openBlock(), vue.createElementBlock("div", {
+                key: 0,
+                class: "bm-mega",
+                onMouseenter: cancelClose,
+                onMouseleave: scheduleClose
+              }, [
+                vue.createElementVNode("div", _hoisted_1$1, [
+                  vue.createElementVNode("div", {
+                    ref_key: "gamesRow",
+                    ref: gamesRow,
+                    class: "bm-mega__games",
+                    onScroll: updateScroll
+                  }, [
+                    (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(headerState).games, (game) => {
+                      var _a2;
+                      return vue.openBlock(), vue.createElementBlock("button", {
+                        key: game.appType,
+                        class: vue.normalizeClass(["bm-card", {
+                          "is-current": game.appType === vue.unref(headerState).appType,
+                          "is-active": ((_a2 = activeGame.value) == null ? void 0 : _a2.appType) === game.appType
+                        }]),
+                        type: "button",
+                        onMouseenter: ($event) => onGameEnter(game),
+                        onClick: ($event) => switchGame(game)
+                      }, [
+                        game.logo ? (vue.openBlock(), vue.createElementBlock("img", {
+                          key: 0,
+                          src: game.logo,
+                          alt: "",
+                          class: "bm-card__icon"
+                        }, null, 8, _hoisted_3)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_4, vue.toDisplayString(game.name.slice(0, 1)), 1)),
+                        vue.createElementVNode("span", _hoisted_5, vue.toDisplayString(game.name), 1)
+                      ], 42, _hoisted_2);
+                    }), 128))
+                  ], 544),
+                  canScrollLeft.value ? (vue.openBlock(), vue.createElementBlock("button", {
+                    key: 0,
+                    class: "bm-scroll-hit bm-scroll-hit--left",
+                    type: "button",
+                    "aria-label": "向左滚动",
+                    onClick: _cache[0] || (_cache[0] = ($event) => scrollGames("left"))
+                  }, _cache[2] || (_cache[2] = [
+                    vue.createElementVNode("span", { class: "bm-scroll-arrow" }, "‹", -1)
+                  ]))) : vue.createCommentVNode("", true),
+                  canScrollRight.value ? (vue.openBlock(), vue.createElementBlock("button", {
+                    key: 1,
+                    class: "bm-scroll-hit bm-scroll-hit--right",
+                    type: "button",
+                    "aria-label": "向右滚动",
+                    onClick: _cache[1] || (_cache[1] = ($event) => scrollGames("right"))
+                  }, _cache[3] || (_cache[3] = [
+                    vue.createElementVNode("span", { class: "bm-scroll-arrow" }, "›", -1)
+                  ]))) : vue.createCommentVNode("", true)
+                ]),
+                vue.createElementVNode("div", _hoisted_6, [
+                  _cache[4] || (_cache[4] = vue.createElementVNode("span", { class: "bm-mega__accent" }, null, -1)),
+                  vue.createElementVNode("span", _hoisted_7, [
+                    ((_a = sourceGame.value) == null ? void 0 : _a.logo) ? (vue.openBlock(), vue.createElementBlock("img", {
+                      key: 0,
+                      src: sourceGame.value.logo,
+                      alt: "",
+                      class: "bm-mega__source-icon"
+                    }, null, 8, _hoisted_8)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_9, vue.toDisplayString(((_c = (_b = sourceGame.value) == null ? void 0 : _b.name) == null ? void 0 : _c.slice(0, 1)) || "·"), 1)),
+                    vue.createElementVNode("span", _hoisted_10, vue.toDisplayString(((_d = sourceGame.value) == null ? void 0 : _d.name) || "当前游戏"), 1),
+                    vue.createElementVNode("span", _hoisted_11, "· " + vue.toDisplayString(sourceKind.value), 1)
+                  ]),
+                  _cache[5] || (_cache[5] = vue.createElementVNode("span", { class: "bm-mega__divider" }, null, -1)),
+                  forums.value.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12, [
+                    (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(forums.value, (forum) => {
+                      return vue.openBlock(), vue.createElementBlock("button", {
+                        key: forum.id ?? forum.link ?? forum.name,
+                        class: "bm-forum",
+                        type: "button",
+                        onClick: ($event) => selectForum(forum)
+                      }, vue.toDisplayString(forum.name), 9, _hoisted_13);
+                    }), 128))
+                  ])) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_14, "暂无版块"))
+                ])
+              ], 544)), [
+                [vue.vShow, menuOpen.value]
+              ]) : vue.createCommentVNode("", true)
+            ];
+          }),
+          _: 1
+        });
+      };
+    }
+  });
+  const _export_sfc = (sfc, props) => {
+    const target = sfc.__vccOpts || sfc;
+    for (const [key, val] of props) {
+      target[key] = val;
+    }
+    return target;
+  };
+  const MegaMenu = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-d9162191"]]);
   function tryOnScopeDispose(fn) {
     if (vue.getCurrentScope()) {
       vue.onScopeDispose(fn);
@@ -121,11 +609,11 @@
     );
     return { stop, pause, resume, isActive };
   }
-  function tryOnMounted(fn, sync = true, target) {
+  function tryOnMounted(fn, sync2 = true, target) {
     const instance = getLifeCycleTarget();
     if (instance)
       vue.onMounted(fn, target);
-    else if (sync)
+    else if (sync2)
       fn();
     else
       vue.nextTick(fn);
@@ -1148,7 +1636,10 @@
     __name: "App",
     setup(__props) {
       return (_ctx, _cache) => {
-        return vue.openBlock(), vue.createBlock(_sfc_main$1);
+        return vue.openBlock(), vue.createElementBlock(vue.Fragment, null, [
+          vue.createVNode(MegaMenu),
+          vue.createVNode(_sfc_main$1)
+        ], 64);
       };
     }
   });
