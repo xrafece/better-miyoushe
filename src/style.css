@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+/* keep the original header; hide its two old dropdowns and align it with the page content width */
+/*.header .header__inner {*/
+/*    width: 1200px;*/
+/*    max-width: calc(100% - 32px);*/
+/*}*/
+
+.header__game--show,
+.header__navitem--show {
+    display: none !important;
+}
+
 #make-miyoushe-great-again {
     .el-table .cell {
         padding: 0;
