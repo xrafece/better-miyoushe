@@ -42,6 +42,7 @@ export const headerState = reactive({
     avatar: '',
     noticeCount: 0,
     noticeDot: false,
+    currentPath: location.pathname,
 })
 
 const STATIC_LOGOS: Record<string, string> = {
@@ -165,6 +166,7 @@ const sync = () => {
     headerState.avatar = `${vm.accountInfo?.avatar_url ?? ''}`
     headerState.noticeCount = Number(vm.countTip?.num ?? 0) || 0
     headerState.noticeDot = Boolean(vm.countTip?.dot)
+    headerState.currentPath = location.pathname
 }
 
 const watchVm = () => {

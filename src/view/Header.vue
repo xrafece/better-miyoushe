@@ -17,11 +17,13 @@
                 </span>
             </button>
 
-            <nav class="bm-nav" aria-label="导航">
+            <nav ref="navElement" class="bm-nav" aria-label="导航">
                 <a
-                    v-for="item in headerState.nav"
+                    v-for="item in visibleNav"
                     :key="item.href"
                     class="bm-nav__item"
+                    :class="{ 'is-active': isActive(item.href) }"
+                    :aria-current="isActive(item.href) ? 'page' : undefined"
                     :href="item.href"
                     :target="item.target"
                     rel="noopener"
@@ -29,9 +31,9 @@
                 >
                     <span class="bm-nav__label">{{ item.name }}</span>
                 </a>
-                <button v-if="headerState.moreLinks.length" class="bm-nav__item bm-nav__more" type="button">
+                <button v-if="navWidth >= 88 && (headerState.nav.length || headerState.moreLinks.length)" class="bm-nav__item bm-nav__more" :class="{ 'is-active': activeMore }" :aria-current="activeMore ? 'page' : undefined" :aria-label="activeMore ? `更多，当前版块：${activeMore.name}` : '更多'" type="button">
                     <span class="bm-nav__label">
-                        更多
+                        {{ activeMore?.name || '更多' }}
                         <span class="bm-chev" aria-hidden="true"></span>
                     </span>
                 </button>
@@ -46,7 +48,7 @@
                     <input v-model="keyword" type="search" placeholder="搜索" />
                 </form>
 
-                <a v-if="headerState.followLink" class="bm-bell" v-bind="headerState.followLink" @click="headerLinkClick">
+                <a v-if="headerState.followLink" class="bm-bell bm-follow" v-bind="headerState.followLink" @click="headerLinkClick">
                     <span class="bm-nav__label">关注</span>
                 </a>
                 <div v-if="headerState.noticeLink" class="bm-notice">
@@ -79,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
     headerHome,
     headerLinkClick,
@@ -94,6 +96,20 @@ const keyword = ref('')
 const initialLoading = ref(true)
 
 const gameTitle = computed(() => headerState.title.replace(/^米游社\s*[·・‧•]\s*/, '').trim())
+const navElement = ref<HTMLElement>()
+const navWidth = ref(0)
+let navObserver: ResizeObserver | undefined
+const visibleCount = computed(() => Math.max(0, Math.floor((navWidth.value - 88) / 68)))
+const visibleNav = computed(() => headerState.nav.slice(0, visibleCount.value))
+const activeMore = computed(() => [...headerState.nav.slice(visibleCount.value), ...headerState.moreLinks].find((item) => isActive(item.href)))
+const isActive = (href: string) => {
+    try {
+        const url = new URL(href, location.origin)
+        return url.origin === location.origin && headerState.currentPath.replace(/\/$/, '') === url.pathname.replace(/\/$/, '')
+    } catch {
+        return false
+    }
+}
 
 const home = () => {
     headerHome()
@@ -120,10 +136,17 @@ watch(
 
 onMounted(() => {
     initHeaderBridge()
+    if (navElement.value) {
+        navObserver = new ResizeObserver(([entry]) => {
+            navWidth.value = entry.contentRect.width
+        })
+        navObserver.observe(navElement.value)
+    }
     window.setTimeout(() => {
         initialLoading.value = false
     }, 1500)
 })
+onBeforeUnmount(() => navObserver?.disconnect())
 </script>
 
 <style scoped>
@@ -228,7 +251,10 @@ onMounted(() => {
     display: flex;
     align-items: center;
     height: 62px;
-    flex: 0 0 180px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 160px;
+    margin-right: 16px;
     margin-left: 2px;
 }
 
@@ -236,7 +262,7 @@ onMounted(() => {
     overflow: hidden;
     text-overflow: ellipsis;
     font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    font-size: 23px;
+    font-size: 18px;
     font-weight: 400;
     line-height: 1.2;
     white-space: nowrap;
@@ -256,7 +282,8 @@ onMounted(() => {
     display: flex;
     align-items: center;
     min-width: 0;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    overflow: hidden;
 }
 
 .bm-nav__item {
@@ -264,7 +291,8 @@ onMounted(() => {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    width: 76px;
+    width: 68px;
+    min-width: 68px;
     height: 62px;
     color: rgba(255, 255, 255, 0.78);
     font-size: 14px;
@@ -287,7 +315,7 @@ onMounted(() => {
 
 .bm-nav__label {
     min-height: 34px;
-    padding: 0 8px;
+    padding: 0 6px;
 }
 
 .bm-game__label::before,
@@ -329,6 +357,16 @@ onMounted(() => {
     color: #fff;
 }
 
+.bm-nav__item.is-active .bm-nav__label {
+    color: #fff;
+}
+
+.bm-nav__item.is-active .bm-nav__label::before {
+    opacity: 1;
+    scale: 1;
+    background: linear-gradient(135deg, rgb(255 255 255 / 22%), rgb(215 200 255 / 16%));
+}
+
 .bm-game:is(:hover, :focus-visible) .bm-chev,
 .bm-nav__more:is(:hover, :focus-visible) .bm-chev {
     transform: rotate(180deg);
@@ -346,7 +384,8 @@ onMounted(() => {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 82px;
+    width: 88px;
+    min-width: min(88px, 100%);
     gap: 4px;
 }
 
@@ -661,17 +700,13 @@ onMounted(() => {
 }
 
 @media (max-width: 1225px) {
-    .bm-nav {
-        display: none;
-    }
-
     .bm-mega__games {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 760px) {
-    .bm-search {
+@media (max-width: 680px) {
+    .bm-nav {
         display: none;
     }
 
@@ -689,6 +724,7 @@ onMounted(() => {
 
     .bm-game {
         flex-basis: auto;
+        margin-right: 0;
     }
 
     .bm-bell {
@@ -706,6 +742,29 @@ onMounted(() => {
 
     .bm-mega__games {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .bm-follow {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .bm-notice {
+        display: none;
+    }
+
+    .bm-search {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .bm-avatar,
+    .bm-login {
+        display: none;
     }
 }
 </style>

@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* 米游社头像挂件比头像大，保留站点设置的完整尺寸。 */
+.mhy-avatar .mhy-avatar__pendant {
+    max-width: none;
+}
+
 /* keep the original header; hide its two old dropdowns and align it with the page content width */
 /*.header .header__inner {*/
 /*    width: 1200px;*/
