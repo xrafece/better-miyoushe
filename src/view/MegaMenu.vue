@@ -52,7 +52,18 @@
                     <span class="bm-mega__source-kind">· {{ sourceKind }}</span>
                 </span>
                 <span class="bm-mega__divider"></span>
-                <div v-if="forums.length" class="bm-mega__forum-list">
+                <div v-if="openSource === 'more' && secondaryLinks.length" class="bm-mega__forum-list">
+                    <a
+                        v-for="link in secondaryLinks"
+                        :key="link.href"
+                        class="bm-forum"
+                        :href="link.href"
+                        :target="link.target"
+                        rel="noopener"
+                        @click="selectMoreLink"
+                    >{{ link.name }}</a>
+                </div>
+                <div v-else-if="forums.length" class="bm-mega__forum-list">
                     <button
                         v-for="forum in forums"
                         :key="forum.id ?? forum.link ?? forum.name"
@@ -71,7 +82,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { headerChangeGame, headerOpenForum, headerState, initHeaderBridge } from '../module/headerBridge'
+import { headerChangeGame, headerLinkClick, headerOpenForum, headerState, initHeaderBridge } from '../module/headerBridge'
 import type { HeaderForum, HeaderGame } from '../module/headerBridge'
 
 const enabled = location.host === 'www.miyoushe.com'
@@ -85,6 +96,12 @@ const canScrollRight = ref(false)
 let closeTimer: number | undefined
 
 const forums = computed<HeaderForum[]>(() => (activeGame.value ? activeGame.value.forums : headerState.currentForums))
+const secondaryLinks = computed(() => {
+    const homepage = `/${headerState.appType}`
+    return [...headerState.nav, ...headerState.moreLinks].filter(
+        (link) => link.href.replace(/\/$/, '') !== homepage,
+    )
+})
 
 const currentGame = computed<HeaderGame | null>(
     () => headerState.games.find((game) => game.appType === headerState.appType) ?? null,
@@ -102,7 +119,7 @@ const clearClose = () => {
 const openMenu = (source: 'game' | 'more') => {
     clearClose()
     openSource.value = source
-    lockCardHover.value = source === 'more'
+    lockCardHover.value = source !== 'game'
     menuOpen.value = true
     activeGame.value = null
 }
@@ -141,6 +158,11 @@ const selectForum = (forum: HeaderForum) => {
     activeGame.value = null
 }
 
+const selectMoreLink = (event: MouseEvent) => {
+    headerLinkClick(event)
+    menuOpen.value = false
+}
+
 const updateScroll = () => {
     const el = gamesRow.value
     if (!el) {
@@ -177,25 +199,26 @@ watch(
     () => nextTick(updateScroll),
 )
 
-// 原 header 的「游戏」和「更多」都触发这个面板；用捕获阶段是为了拦掉原组件的点击/跳转
+// 原 header 和新 header 的「游戏」和「更多」都触发这个面板；用捕获阶段是为了拦掉原组件的点击/跳转
 const onMouseOver = (event: MouseEvent) => {
     const target = event.target as Element | null
-    if (target?.closest('.header__navitemmore')) {
+    if (target?.closest('.bm-nav__more, .header__navitemmore')) {
         openMenu('more')
         return
     }
-    if (target?.closest('.header__logo__container')) {
+    if (target?.closest('.bm-game, .header__logo__container')) {
         openMenu('game')
     }
 }
 
 const onMouseOut = (event: MouseEvent) => {
     const target = event.target as Element | null
-    if (!target?.closest('.header__logo__container, .header__navitemmore')) {
+    const trigger = target?.closest('.bm-game, .bm-nav__more, .header__logo__container, .header__navitemmore')
+    if (!trigger) {
         return
     }
     const related = event.relatedTarget as Element | null
-    if (related?.closest('.bm-mega')) {
+    if (related?.closest('.bm-mega') || (related && trigger.contains(related))) {
         return
     }
     scheduleClose()
@@ -203,13 +226,13 @@ const onMouseOut = (event: MouseEvent) => {
 
 const onClick = (event: MouseEvent) => {
     const target = event.target as Element | null
-    if (target?.closest('.header__navitemmore')) {
+    if (target?.closest('.bm-nav__more, .header__navitemmore')) {
         event.preventDefault()
         event.stopPropagation()
         openMenu('more')
         return
     }
-    if (target?.closest('.header__title')) {
+    if (target?.closest('.bm-game, .header__title')) {
         event.preventDefault()
         event.stopPropagation()
         openMenu('game')
@@ -245,18 +268,18 @@ onBeforeUnmount(() => {
 <style scoped>
 .bm-mega {
     position: fixed;
-    top: 62px;
+    top: 64px;
     left: 50%;
     width: 1200px;
     max-width: calc(100vw - 32px);
     padding: 24px 26px 22px;
     border: 1px solid rgba(61, 41, 133, 0.08);
-    border-top: 0;
-    border-radius: 0 0 18px 18px;
+    border-top: 1px solid rgba(61, 41, 133, 0.08);
+    border-radius: 16px;
     background: #fff;
     box-shadow: 0 26px 70px rgba(20, 14, 50, 0.18);
     transform: translateX(-50%);
-    z-index: 1001;
+    z-index: 999;
     box-sizing: border-box;
 }
 
@@ -525,6 +548,9 @@ onBeforeUnmount(() => {
 }
 
 .bm-forum {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     flex: 0 0 auto;
     height: 34px;
     padding: 0 15px;
@@ -537,6 +563,7 @@ onBeforeUnmount(() => {
         background-color 150ms ease,
         color 150ms ease;
 }
+
 
 .bm-forum:hover {
     background: #ece6ff;
@@ -558,7 +585,7 @@ onBeforeUnmount(() => {
 .bm-drop-enter-from,
 .bm-drop-leave-to {
     opacity: 0;
-    transform: translateX(-50%) translateY(-6px);
+    transform: translateX(-50%) translateY(-10px);
 }
 
 @media (max-width: 760px) {

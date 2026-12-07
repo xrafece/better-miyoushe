@@ -7,6 +7,16 @@ export interface HeaderForum {
     link?: string
 }
 
+interface HeaderLink {
+    href: string
+    target?: string
+}
+
+const readHeaderLink = (anchor: HTMLAnchorElement): HeaderLink => ({
+    href: anchor.getAttribute('href') ?? '',
+    target: anchor.getAttribute('target') ?? undefined,
+})
+
 export interface HeaderGame {
     appType: string
     name: string
@@ -20,12 +30,16 @@ export const headerState = reactive({
     logo: '',
     appType: '',
     games: [] as HeaderGame[],
-    nav: [] as HeaderForum[],
+    nav: [] as (HeaderLink & { name: string })[],
+    moreLinks: [] as (HeaderLink & { name: string })[],
+    followLink: undefined as HeaderLink | undefined,
+    noticeLink: undefined as HeaderLink | undefined,
+    accountLink: undefined as HeaderLink | undefined,
+    noticeLinks: [] as (HeaderLink & { name: string })[],
     currentForums: [] as HeaderForum[],
     isLogin: false,
     nickname: '',
     avatar: '',
-    uid: '',
     noticeCount: 0,
     noticeDot: false,
 })
@@ -72,6 +86,12 @@ const toForums = (list: any): HeaderForum[] => {
 
 const getAppType = () => `${headerVm?.appType ?? headerVm?.$store?.state?.appType ?? ''}`
 
+const readNamedLinks = (selector: string) =>
+    Array.from(document.querySelectorAll<HTMLAnchorElement>(selector), (anchor) => ({
+        ...readHeaderLink(anchor),
+        name: anchor.textContent?.trim() ?? '',
+    }))
+
 const sync = () => {
     if (!headerVm) {
         return
@@ -83,7 +103,15 @@ const sync = () => {
     headerState.title = `${vm.title ?? ''}`
     headerState.logo = (document.querySelector('.header__logo img') as HTMLImageElement | null)?.src ?? ''
     headerState.appType = appType
-    headerState.nav = toForums(vm.navList)
+    headerState.nav = readNamedLinks('.header a.header__navitem')
+    headerState.moreLinks = readNamedLinks('.header a.header__navmore')
+    const follow = document.querySelector<HTMLAnchorElement>('.header a.header__notify')
+    const notice = document.querySelector<HTMLAnchorElement>('.header a.header__message')
+    const account = document.querySelector<HTMLAnchorElement>('.header a.header__avatar')
+    headerState.followLink = follow ? readHeaderLink(follow) : undefined
+    headerState.noticeLink = notice ? readHeaderLink(notice) : undefined
+    headerState.accountLink = account ? readHeaderLink(account) : undefined
+    headerState.noticeLinks = readNamedLinks('.header a.header__notification--message__link')
 
     const rawForums = appType ? vm.forumListMap?.[appType] : undefined
     headerState.currentForums =
@@ -135,7 +163,6 @@ const sync = () => {
     headerState.isLogin = Boolean(vm.isLogin)
     headerState.nickname = `${vm.accountInfo?.nickname ?? ''}`
     headerState.avatar = `${vm.accountInfo?.avatar_url ?? ''}`
-    headerState.uid = `${vm.accountInfo?.uid ?? ''}`
     headerState.noticeCount = Number(vm.countTip?.num ?? 0) || 0
     headerState.noticeDot = Boolean(vm.countTip?.dot)
 }
@@ -146,7 +173,7 @@ const watchVm = () => {
         return
     }
 
-    const watch = (getter: () => any, deep = true) => vm.$watch(getter, sync, { deep })
+    const watch = (getter: () => any, deep = true) => vm.$watch(getter, () => vm.$nextTick(sync), { deep })
     watch(() => vm.title, false)
     watch(() => vm.gameList)
     watch(() => vm.gameIcons)
@@ -156,6 +183,8 @@ const watchVm = () => {
     watch(() => vm.isLogin, false)
     watch(() => vm.accountInfo)
     watch(() => vm.noticeInfo)
+    watch(() => vm.countTip)
+    watch(() => vm.$route?.fullPath, false)
 }
 
 export const initHeaderBridge = () => {
@@ -178,7 +207,7 @@ export const initHeaderBridge = () => {
 
         if (vm?._computedWatchers?.gameList && typeof vm.$watch === 'function') {
             headerVm = vm
-            sync()
+            vm.$nextTick(sync)
             watchVm()
             if (!headerState.logo) {
                 window.setTimeout(sync, 300)
@@ -198,6 +227,17 @@ export const initHeaderBridge = () => {
 }
 
 const isExternalLink = (link: string) => /^(https?:)?\/\//i.test(link)
+
+export const headerLinkClick = (event: MouseEvent) => {
+    const anchor = event.currentTarget as HTMLAnchorElement
+    const href = anchor.getAttribute('href')
+    if (!href?.startsWith('/') || isExternalLink(href) || anchor.target || !headerVm?.$router?.push ||
+        event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return
+    }
+    event.preventDefault()
+    headerGo(href)
+}
 
 export const headerGo = (link?: string) => {
     const value = normalizeLink(link)
@@ -246,8 +286,7 @@ export const headerOpenForum = (forum: HeaderForum, appType?: string) => {
 }
 
 export const headerHome = () => {
-    const type = `${headerState.appType ?? ''}`.trim()
-    headerGo(type ? `/${type}/` : '/')
+    document.querySelector<HTMLElement>('.header .header__logo')?.click()
 }
 
 export const headerChangeGame = (appType?: string) => {
@@ -273,20 +312,12 @@ export const headerLogin = () => {
     window.open('https://user.mihoyo.com/', '_blank', 'noopener')
 }
 
-export const headerOpenAccount = () => {
-    const uid = `${headerState.uid ?? ''}`.trim()
-    if (uid && uid !== 'undefined' && uid !== 'null') {
-        headerGo(`/accountCenter/postList?id=${encodeURIComponent(uid)}`)
-    }
-}
-
-export const headerOpenNotifications = () => {
-    headerGo('/notifications/reply')
-}
-
 export const headerSearch = (keyword: string) => {
-    const value = keyword.trim()
-    if (value) {
-        headerGo(`/search?keyword=${encodeURIComponent(value)}`)
+    const form = document.querySelector<HTMLFormElement>('.header form.header__search')
+    const input = form?.querySelector('input')
+    if (form && input) {
+        input.value = keyword
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+        form.requestSubmit()
     }
 }

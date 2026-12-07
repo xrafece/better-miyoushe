@@ -1,174 +1,102 @@
 <template>
-    <header v-if="enabled" class="bm-header" @mouseleave="scheduleClose">
+    <header v-if="enabled" class="bm-header">
+        <transition name="bm-loading">
+            <div v-if="initialLoading" class="bm-header__loading" aria-hidden="true"></div>
+        </transition>
+
         <div class="bm-header__inner">
             <button class="bm-brand" type="button" @click="home">
                 <img v-if="headerState.logo" :src="headerState.logo" alt="米游社" />
                 <span v-else class="bm-brand__fallback">米游社</span>
             </button>
 
-            <button class="bm-game" type="button" @mouseenter="openMenu" @click="openMenu">
-                <span class="bm-game__name">{{ headerState.title || '米游社' }}</span>
-                <span class="bm-chev" :class="{ 'is-open': menuOpen }"></span>
+            <button class="bm-game" type="button" aria-label="切换游戏">
+                <span class="bm-game__label">
+                    <span class="bm-game__name">{{ gameTitle }}</span>
+                    <span class="bm-chev" aria-hidden="true"></span>
+                </span>
             </button>
 
             <nav class="bm-nav" aria-label="导航">
-                <button
-                    v-for="item in visibleNav"
-                    :key="item.id ?? item.link ?? item.name"
+                <a
+                    v-for="item in headerState.nav"
+                    :key="item.href"
                     class="bm-nav__item"
-                    type="button"
-                    @click="goNav(item)"
+                    :href="item.href"
+                    :target="item.target"
+                    rel="noopener"
+                    @click="headerLinkClick"
                 >
-                    {{ item.name }}
-                </button>
-                <button
-                    v-if="hasMoreNav"
-                    class="bm-nav__item bm-nav__more"
-                    type="button"
-                    @mouseenter="openMenu"
-                    @click="openMenu"
-                >
-                    更多
-                    <span class="bm-chev bm-chev--small"></span>
+                    <span class="bm-nav__label">{{ item.name }}</span>
+                </a>
+                <button v-if="headerState.moreLinks.length" class="bm-nav__item bm-nav__more" type="button">
+                    <span class="bm-nav__label">
+                        更多
+                        <span class="bm-chev" aria-hidden="true"></span>
+                    </span>
                 </button>
             </nav>
 
             <div class="bm-actions">
-                <label class="bm-search">
+                <form class="bm-search" @submit.prevent="search">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <circle cx="11" cy="11" r="7"></circle>
                         <path d="m20 20-3.5-3.5"></path>
                     </svg>
-                    <input v-model="keyword" type="search" placeholder="搜索" @keydown.enter.prevent="search" />
-                </label>
+                    <input v-model="keyword" type="search" placeholder="搜索" />
+                </form>
 
-                <button class="bm-bell" type="button" @click="openNotifications">
-                    通知
-                    <span v-if="headerState.noticeDot || headerState.noticeCount" class="bm-bell__dot"></span>
-                </button>
+                <a v-if="headerState.followLink" class="bm-bell" v-bind="headerState.followLink" @click="headerLinkClick">
+                    <span class="bm-nav__label">关注</span>
+                </a>
+                <div v-if="headerState.noticeLink" class="bm-notice">
+                    <a class="bm-bell" v-bind="headerState.noticeLink" rel="noopener">
+                        <span class="bm-nav__label">通知</span>
+                        <span v-if="headerState.noticeDot || headerState.noticeCount" class="bm-bell__dot"></span>
+                    </a>
+                    <div v-if="headerState.noticeLinks.length" class="bm-notice__menu">
+                        <a
+                            v-for="link in headerState.noticeLinks"
+                            :key="link.href"
+                            :href="link.href"
+                            :target="link.target"
+                            rel="noopener"
+                            @click="headerLinkClick"
+                        >
+                            {{ link.name }}
+                        </a>
+                    </div>
+                </div>
 
-                <button v-if="headerState.isLogin" class="bm-avatar" type="button" @click="openAccount">
+                <a v-if="headerState.accountLink" class="bm-avatar" v-bind="headerState.accountLink" rel="noopener" aria-label="个人主页">
                     <img v-if="headerState.avatar" :src="headerState.avatar" alt="" />
                     <span v-else>{{ headerState.nickname?.slice(0, 1) || '我' }}</span>
-                </button>
-                <button v-else class="bm-login" type="button" @click="login">登录</button>
+                </a>
+                <button v-else-if="!headerState.isLogin" class="bm-login" type="button" @click="login">登录</button>
             </div>
         </div>
-
-        <transition name="bm-drop">
-            <div v-show="menuOpen" class="bm-mega" @mouseenter="cancelClose" @mouseleave="scheduleClose">
-                <div class="bm-mega__games">
-                    <button
-                        v-for="game in headerState.games"
-                        :key="game.appType"
-                        class="bm-card"
-                        :class="{
-                            'is-current': game.appType === headerState.appType,
-                            'is-active': activeGame?.appType === game.appType,
-                        }"
-                        type="button"
-                        @mouseenter="activeGame = game"
-                        @click="switchGame(game)"
-                    >
-                        <img v-if="game.logo" :src="game.logo" alt="" class="bm-card__icon" />
-                        <span v-else class="bm-card__icon bm-card__icon--fallback">{{ game.name.slice(0, 1) }}</span>
-                        <span class="bm-card__name">{{ game.name }}</span>
-                    </button>
-                </div>
-
-                <div class="bm-mega__forums">
-                    <span class="bm-mega__label">版块</span>
-                    <template v-if="forums.length">
-                        <button
-                            v-for="forum in forums"
-                            :key="forum.id ?? forum.link ?? forum.name"
-                            class="bm-forum"
-                            type="button"
-                            @click="selectForum(forum)"
-                        >
-                            {{ forum.name }}
-                        </button>
-                    </template>
-                    <span v-else class="bm-mega__empty">暂无版块</span>
-                </div>
-            </div>
-        </transition>
     </header>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import {
-    headerChangeGame,
     headerHome,
+    headerLinkClick,
     headerLogin,
-    headerOpenAccount,
-    headerOpenForum,
-    headerOpenNotifications,
     headerSearch,
     headerState,
     initHeaderBridge,
 } from '../module/headerBridge'
-import type { HeaderForum, HeaderGame } from '../module/headerBridge'
 
 const enabled = location.host === 'www.miyoushe.com'
-const menuOpen = ref(false)
-const activeGame = ref<HeaderGame | null>(null)
 const keyword = ref('')
-let closeTimer: number | undefined
+const initialLoading = ref(true)
 
-const visibleNav = computed(() => headerState.nav.slice(0, 6))
-const hasMoreNav = computed(() => headerState.nav.length > 6)
-const forums = computed<HeaderForum[]>(() => (activeGame.value ? activeGame.value.forums : headerState.currentForums))
-
-const clearClose = () => {
-    if (closeTimer) {
-        window.clearTimeout(closeTimer)
-        closeTimer = undefined
-    }
-}
-
-const openMenu = () => {
-    clearClose()
-    menuOpen.value = true
-    activeGame.value = null
-}
-
-const scheduleClose = () => {
-    clearClose()
-    closeTimer = window.setTimeout(() => {
-        menuOpen.value = false
-        activeGame.value = null
-    }, 120)
-}
-
-const cancelClose = () => {
-    clearClose()
-}
+const gameTitle = computed(() => headerState.title.replace(/^米游社\s*[·・‧•]\s*/, '').trim())
 
 const home = () => {
     headerHome()
-}
-
-const goNav = (item: HeaderForum) => {
-    headerOpenForum(item, headerState.appType)
-    menuOpen.value = false
-    activeGame.value = null
-}
-
-const switchGame = (game: HeaderGame) => {
-    menuOpen.value = false
-    activeGame.value = null
-    if (game.appType === headerState.appType) {
-        return
-    }
-    headerChangeGame(game.appType)
-}
-
-const selectForum = (forum: HeaderForum) => {
-    headerOpenForum(forum, activeGame.value?.appType || headerState.appType)
-    menuOpen.value = false
-    activeGame.value = null
 }
 
 const search = () => {
@@ -176,23 +104,26 @@ const search = () => {
     keyword.value = ''
 }
 
-const openNotifications = () => {
-    headerOpenNotifications()
-    menuOpen.value = false
-}
-
-const openAccount = () => {
-    headerOpenAccount()
-    menuOpen.value = false
-}
-
 const login = () => {
     headerLogin()
-    menuOpen.value = false
 }
 
-onMounted(initHeaderBridge)
-onBeforeUnmount(clearClose)
+watch(
+    () => headerState.ready,
+    (ready) => {
+        if (ready) {
+            initialLoading.value = false
+        }
+    },
+    { immediate: true },
+)
+
+onMounted(() => {
+    initHeaderBridge()
+    window.setTimeout(() => {
+        initialLoading.value = false
+    }, 1500)
+})
 </script>
 
 <style scoped>
@@ -210,12 +141,42 @@ onBeforeUnmount(clearClose)
     --bm-line: #ece8f5;
     position: fixed;
     inset: 0 0 auto 0;
-    height: 62px;
+    height: 64px;
     z-index: 1000;
-    background: #3d2985;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+    background:
+        linear-gradient(180deg, rgba(74, 55, 157, 0.98), rgba(61, 41, 133, 0.98)),
+        #3d2985;
+    border-bottom: 1px solid rgba(211, 198, 255, 0.2);
+    box-shadow: 0 4px 18px rgba(36, 22, 91, 0.12);
     color: #fff;
     font-family: inherit;
+}
+
+.bm-header__loading {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, #3d2985 0%, #4b349b 50%, #3d2985 100%);
+    background-size: 200% 100%;
+    animation: bm-header-loading 1.2s linear infinite;
+}
+
+@keyframes bm-header-loading {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 200% 0;
+    }
+}
+
+.bm-loading-leave-active {
+    transition: opacity 350ms ease;
+}
+
+.bm-loading-leave-to {
+    opacity: 0;
 }
 
 .bm-header :where(button) {
@@ -233,25 +194,26 @@ onBeforeUnmount(clearClose)
 }
 
 .bm-header__inner {
-    width: 1200px;
+    width: 1268px;
     max-width: calc(100% - 32px);
-    height: 62px;
+    height: 64px;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    gap: 16px;
 }
 
 .bm-brand {
     display: flex;
     align-items: center;
-    height: 100%;
-    flex: 0 0 auto;
+    align-self: flex-start;
+    height: 64px;
+    flex: 0 0 146px;
 }
 
 .bm-brand img {
-    height: 38px;
-    width: auto;
+    width: 146px;
+    height: 64px;
+    object-fit: contain;
     opacity: 1;
 }
 
@@ -265,85 +227,126 @@ onBeforeUnmount(clearClose)
 .bm-game {
     display: flex;
     align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 12px 0 14px;
-    border-radius: 10px;
-    flex: 0 0 auto;
-}
-
-.bm-game:hover,
-.bm-game:focus-visible {
-    background: rgba(255, 255, 255, 0.12);
-    outline: none;
+    height: 62px;
+    flex: 0 0 180px;
+    margin-left: 2px;
 }
 
 .bm-game__name {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 .bm-chev {
-    width: 7px;
-    height: 7px;
-    margin-left: 2px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-    transform-origin: center;
-    transition: transform 200ms ease;
-    position: relative;
-    top: -2px;
-}
-
-.bm-chev.is-open {
-    transform: rotate(225deg);
-    top: 2px;
-}
-
-.bm-chev--small {
-    width: 5px;
-    height: 5px;
-    margin-left: 4px;
-    border-width: 1.2px;
-    top: -1px;
+    display: block;
+    width: 10px;
+    height: 6px;
+    flex: 0 0 10px;
+    background-color: currentColor;
+    clip-path: polygon(0 15%, 15% 0, 50% 62%, 85% 0, 100% 15%, 50% 100%);
+    transition: transform 180ms ease;
 }
 
 .bm-nav {
     display: flex;
     align-items: center;
-    gap: 2px;
     min-width: 0;
-    flex: 0 1 auto;
-    margin-left: 6px;
-    padding-left: 14px;
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    flex: 0 0 auto;
 }
 
 .bm-nav__item {
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 76px;
+    height: 62px;
     color: rgba(255, 255, 255, 0.78);
     font-size: 14px;
-    line-height: 36px;
+    line-height: 62px;
     white-space: nowrap;
-    transition:
-        background-color 150ms ease,
-        color 150ms ease;
 }
 
-.bm-nav__item:hover {
+.bm-game__label,
+.bm-nav__label {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    isolation: isolate;
+    line-height: 1.4;
+    transition: color 180ms ease;
+}
+
+.bm-nav__label {
+    min-height: 34px;
+    padding: 0 8px;
+}
+
+.bm-game__label::before,
+.bm-nav__label::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid rgb(231 221 255 / 24%);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgb(255 255 255 / 18%), rgb(215 200 255 / 14%));
+    content: '';
+    opacity: 0;
+    scale: 0.94;
+    box-shadow: 0 5px 16px rgb(25 11 83 / 14%);
+    transition: opacity 180ms ease, scale 180ms ease, box-shadow 180ms ease;
+}
+
+.bm-game__label::before {
+    inset: -6px -8px;
+}
+
+.bm-game:is(:hover, :focus-visible) .bm-game__label::before,
+.bm-nav__item:is(:hover, :focus-visible) .bm-nav__label::before,
+.bm-bell:is(:hover, :focus-visible) .bm-nav__label::before {
+    opacity: 1;
+    scale: 1;
+}
+
+.bm-game:focus-visible,
+.bm-nav__item:focus-visible,
+.bm-bell:focus-visible,
+.bm-avatar:focus-visible,
+.bm-login:focus-visible {
+    outline: 2px solid rgba(231, 221, 255, 0.95);
+    outline-offset: -3px;
+}
+
+.bm-nav__item:is(:hover, :focus-visible) .bm-nav__label {
     color: #fff;
-    background: rgba(255, 255, 255, 0.12);
+}
+
+.bm-game:is(:hover, :focus-visible) .bm-chev,
+.bm-nav__more:is(:hover, :focus-visible) .bm-chev {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bm-header :is(.bm-chev, .bm-game__label, .bm-nav__label),
+    .bm-game__label::before,
+    .bm-nav__label::before {
+        transition: none;
+    }
 }
 
 .bm-nav__more {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 82px;
     gap: 4px;
 }
 
@@ -351,21 +354,23 @@ onBeforeUnmount(clearClose)
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 10px;
     flex: 0 0 auto;
 }
 
 .bm-search {
     display: flex;
     align-items: center;
-    gap: 8px;
-    width: 220px;
-    height: 38px;
-    padding: 0 14px;
+    flex-direction: row-reverse;
+    gap: 4px;
+    width: 100px;
+    height: 30px;
+    margin-right: 15px;
+    padding: 0 10px 0 14px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition:
         border-color 150ms ease,
         background-color 150ms ease,
@@ -404,24 +409,65 @@ onBeforeUnmount(clearClose)
 }
 
 .bm-bell {
+    display: block;
+    text-align: center;
+    text-decoration: none;
     position: relative;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: 9px;
+    width: 68px;
+    height: 62px;
     color: rgba(255, 255, 255, 0.8);
     font-size: 14px;
-    line-height: 36px;
+    line-height: 62px;
 }
 
-.bm-bell:hover {
+.bm-bell:is(:hover, :focus-visible) {
     color: #fff;
-    background: rgba(255, 255, 255, 0.12);
+}
+
+.bm-bell .bm-nav__label::before {
+    background: linear-gradient(135deg, rgb(190 211 255 / 21%), rgb(205 187 255 / 13%));
+}
+
+.bm-notice {
+    position: relative;
+}
+
+.bm-notice__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 132px;
+    padding: 6px;
+    gap: 2px;
+    border: 1px solid #ece8f5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(20 14 50 / 18%);
+}
+
+.bm-notice:hover .bm-notice__menu,
+.bm-notice:focus-within .bm-notice__menu {
+    display: grid;
+}
+
+.bm-notice__menu a {
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #3d2985;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.bm-notice__menu a:is(:hover, :focus-visible) {
+    background: #f3efff;
 }
 
 .bm-bell__dot {
     position: absolute;
-    top: 8px;
-    right: 6px;
+    top: 16px;
+    right: 13px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -432,6 +478,7 @@ onBeforeUnmount(clearClose)
 .bm-avatar {
     width: 34px;
     height: 34px;
+    margin: 0 21px;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
@@ -613,13 +660,7 @@ onBeforeUnmount(clearClose)
     transform: translateX(-50%) translateY(-6px);
 }
 
-@media (max-width: 1300px) {
-    .bm-search {
-        width: 180px;
-    }
-}
-
-@media (max-width: 1180px) {
+@media (max-width: 1225px) {
     .bm-nav {
         display: none;
     }
@@ -638,8 +679,25 @@ onBeforeUnmount(clearClose)
         gap: 10px;
     }
 
-    .bm-game__name {
-        font-size: 17px;
+    .bm-brand {
+        flex-basis: auto;
+    }
+
+    .bm-brand img {
+        width: min(30vw, 146px);
+    }
+
+    .bm-game {
+        flex-basis: auto;
+    }
+
+    .bm-bell {
+        width: auto;
+        padding: 0 6px;
+    }
+
+    .bm-avatar {
+        margin: 0;
     }
 
     .bm-mega {
