@@ -70,11 +70,11 @@
                     </div>
                 </div>
 
-                <a v-if="headerState.accountLink" class="bm-avatar" v-bind="headerState.accountLink" rel="noopener" aria-label="个人主页">
+                <button v-if="!headerState.isLogin" class="bm-login" type="button" @click="login">登录</button>
+                <a v-else-if="headerState.accountLink" class="bm-avatar" v-bind="headerState.accountLink" rel="noopener" aria-label="个人主页">
                     <img v-if="headerState.avatar" :src="headerState.avatar" alt="" />
                     <span v-else>{{ headerState.nickname?.slice(0, 1) || '我' }}</span>
                 </a>
-                <button v-else-if="!headerState.isLogin" class="bm-login" type="button" @click="login">登录</button>
             </div>
         </div>
     </header>
@@ -762,9 +762,13 @@ onBeforeUnmount(() => navObserver?.disconnect())
 }
 
 @media (max-width: 380px) {
-    .bm-avatar,
-    .bm-login {
+    .bm-avatar {
         display: none;
+    }
+
+    .bm-header .bm-login {
+        padding-inline: 8px;
+        white-space: nowrap;
     }
 }
 </style>
