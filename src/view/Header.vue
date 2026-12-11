@@ -121,8 +121,10 @@ const home = () => {
     headerHome()
 }
 
-const search = () => {
-    headerSearch(keyword.value)
+const search = async () => {
+    const value = keyword.value.trim()
+    if (!value) return
+    await headerSearch(value)
     keyword.value = ''
 }
 

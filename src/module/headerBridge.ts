@@ -314,12 +314,28 @@ export const headerLogin = () => {
     window.open('https://user.mihoyo.com/', '_blank', 'noopener')
 }
 
-export const headerSearch = (keyword: string) => {
-    const form = document.querySelector<HTMLFormElement>('.header form.header__search')
-    const input = form?.querySelector('input')
+export const headerSearch = async (keyword: string) => {
+    const headerForm = Array.from(document.querySelectorAll<HTMLFormElement>('.header form.header__search')).find((candidate) => candidate.offsetParent !== null)
+    const pageForm = Array.from(document.querySelectorAll<HTMLFormElement>('form.mhy-search-page__form')).find((candidate) => candidate.offsetParent !== null)
+    const pageInput = pageForm?.querySelector<HTMLInputElement>('.mhy-search-page__input')
+    const input = headerForm?.querySelector<HTMLInputElement>('input') ?? pageInput
+    const form = headerForm ?? pageForm ?? input?.closest<HTMLFormElement>('form')
     if (form && input) {
-        input.value = keyword
+        const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+        valueSetter?.call(input, keyword)
         input.dispatchEvent(new Event('input', { bubbles: true }))
-        form.requestSubmit()
+        input.dispatchEvent(new Event('change', { bubbles: true }))
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 30))
+        const submitter = form.querySelector<HTMLElement>('button[type="submit"], input[type="submit"], .icon-sousuo, [class*="icon-sousuo"]')
+        if (submitter) {
+            submitter.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+            return
+        }
+        const pageSubmitter = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find((candidate) => candidate.offsetParent !== null && candidate.textContent?.trim() === '搜索')
+        if (pageSubmitter) {
+            pageSubmitter.click()
+            return
+        }
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
     }
 }
