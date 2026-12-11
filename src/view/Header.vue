@@ -46,6 +46,12 @@
                         <path d="m20 20-3.5-3.5"></path>
                     </svg>
                     <input v-model="keyword" type="search" placeholder="搜索" />
+                    <button class="bm-search__submit" type="submit" aria-label="搜索">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-3.5-3.5"></path>
+                        </svg>
+                    </button>
                 </form>
 
                 <a v-if="headerState.followLink" class="bm-bell bm-follow" v-bind="headerState.followLink" @click="headerLinkClick">
@@ -399,12 +405,11 @@ onBeforeUnmount(() => navObserver?.disconnect())
 .bm-search {
     display: flex;
     align-items: center;
-    flex-direction: row-reverse;
     gap: 4px;
-    width: 100px;
+    width: 180px;
     height: 30px;
     margin-right: 15px;
-    padding: 0 10px 0 14px;
+    padding: 0 4px 0 14px;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1);
@@ -428,10 +433,38 @@ onBeforeUnmount(() => navObserver?.disconnect())
     flex: 0 0 auto;
 }
 
+.bm-search__submit {
+    position: absolute;
+    top: 2px;
+    right: 2.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.86);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.bm-search__submit:hover,
+.bm-search__submit:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+
+.bm-search__submit:active {
+    transform: scale(0.94);
+}
+
 .bm-search input {
     width: 100%;
     min-width: 0;
-    padding: 0;
+    padding-right: 30px;
     border: 0;
     outline: 0;
     background: transparent;
