@@ -31,7 +31,7 @@
                 >
                     <span class="bm-nav__label">{{ item.name }}</span>
                 </a>
-                <button v-if="navWidth >= 88 && (headerState.nav.length || headerState.moreLinks.length)" class="bm-nav__item bm-nav__more" :class="{ 'is-active': activeMore }" :aria-current="activeMore ? 'page' : undefined" :aria-label="activeMore ? `更多，当前版块：${activeMore.name}` : '更多'" type="button">
+                <button v-if="hasMore" class="bm-nav__item bm-nav__more" :class="{ 'is-active': activeMore }" :aria-current="activeMore ? 'page' : undefined" :aria-label="activeMore ? `更多，当前版块：${activeMore.name}` : '更多'" type="button">
                     <span class="bm-nav__label">
                         {{ activeMore?.name || '更多' }}
                         <span class="bm-chev" aria-hidden="true"></span>
@@ -41,10 +41,6 @@
 
             <div class="bm-actions">
                 <form class="bm-search" @submit.prevent="search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="m20 20-3.5-3.5"></path>
-                    </svg>
                     <input v-model="keyword" type="search" placeholder="搜索" />
                     <button class="bm-search__submit" type="submit" aria-label="搜索">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -107,6 +103,7 @@ const navWidth = ref(0)
 let navObserver: ResizeObserver | undefined
 const visibleCount = computed(() => Math.max(0, Math.floor((navWidth.value - 88) / 68)))
 const visibleNav = computed(() => headerState.nav.slice(0, visibleCount.value))
+const hasMore = computed(() => headerState.nav.length > visibleCount.value || headerState.moreLinks.length > 0)
 const activeMore = computed(() => [...headerState.nav.slice(visibleCount.value), ...headerState.moreLinks].find((item) => isActive(item.href)))
 const isActive = (href: string) => {
     try {
@@ -405,6 +402,7 @@ onBeforeUnmount(() => navObserver?.disconnect())
 }
 
 .bm-search {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
