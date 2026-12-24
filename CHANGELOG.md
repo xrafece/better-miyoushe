@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+1. 优化评论表情面板，按输入框宽度一次展示全部表情分类，移除分类分页。
+
 ## [1.5.4] - 2026-12-24
 
 1. 优化 Header 的搜索、导航和通知样式与交互，按需显示「更多」入口并美化通知数量徽标。

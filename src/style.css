@@ -410,6 +410,55 @@ div:not(.mhy-theme-ys) .mhy-forum.mhy-image-forum {
     display: none;
 }
 
+/* 让原生评论表情面板与评论输入框保持同宽，完整显示底部表情分类。 */
+.mhy-reply-box__emoticon {
+    right: 0;
+    width: 100% !important;
+}
+
+.mhy-reply-box__emoticon .mhy-emoticon,
+.mhy-reply-box__emoticon .mhy-emoticon__list,
+.mhy-reply-box__emoticon .mhy-emoticon__bottom {
+    width: 100% !important;
+}
+
+.mhy-reply-box__emoticon.better-miyoushe-emoticon--expanded .mhy-emoticon__bottom {
+    align-items: center;
+}
+
+.mhy-reply-box__emoticon.better-miyoushe-emoticon--expanded .mhy-emoticon__bottom > .mhy-emoticon__setlist,
+.mhy-reply-box__emoticon.better-miyoushe-emoticon--expanded .mhy-emoticon__pager {
+    display: none !important;
+}
+
+.better-miyoushe-emoticon__setlist {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    height: 40px;
+    overflow: visible;
+}
+
+.better-miyoushe-emoticon__set {
+    display: block;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 5px 13px;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+    cursor: pointer;
+}
+
+.better-miyoushe-emoticon__set:hover,
+.better-miyoushe-emoticon__set--selected {
+    background-color: #f3f3f3;
+}
 .mhy-article-page.mhy-layout.mhy-main-page:not(.mhy-video-page) {
     width: 1300px;
 

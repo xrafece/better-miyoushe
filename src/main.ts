@@ -8,6 +8,7 @@ import { characterPanelStore, STORGE_CHARACTER_LIST } from './store/view'
 import { isYsCalculator, isYsMap } from './util/pageType'
 import { fetchUserCharactorList, getUserGameRolesByToken, overrideXHR } from './util/request'
 import { initArticleModule } from './module/article'
+import { initEmoticonModule } from './module/emoticon'
 
 const menu = () => {
     const showListPanle = characterPanelStore()
@@ -61,3 +62,4 @@ menu()
 overrideXHR()
 
 initArticleModule()
+initEmoticonModule()
