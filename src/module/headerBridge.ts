@@ -328,7 +328,7 @@ export const headerSearch = async (keyword: string) => {
         await new Promise<void>((resolve) => window.setTimeout(resolve, 30))
         const submitter = form.querySelector<HTMLElement>('button[type="submit"], input[type="submit"], .icon-sousuo, [class*="icon-sousuo"]')
         if (submitter) {
-            submitter.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+            submitter.click()
             return
         }
         const pageSubmitter = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find((candidate) => candidate.offsetParent !== null && candidate.textContent?.trim() === '搜索')
