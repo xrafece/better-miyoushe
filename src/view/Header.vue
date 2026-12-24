@@ -67,7 +67,10 @@
                             rel="noopener"
                             @click="headerLinkClick"
                         >
-                            {{ link.name }}
+                            <span class="bm-notice__menu-label">{{ splitNoticeName(link.name).label }}</span>
+                            <span v-if="splitNoticeName(link.name).count" class="bm-notice__count">
+                                {{ splitNoticeName(link.name).count }}
+                            </span>
                         </a>
                     </div>
                 </div>
@@ -127,6 +130,11 @@ const search = async () => {
 
 const login = () => {
     headerLogin()
+}
+
+const splitNoticeName = (name: string) => {
+    const match = name.trim().match(/^(.*?)(?:\s+)(\d+\+?)$/)
+    return match ? { label: match[1], count: match[2] } : { label: name, count: '' }
 }
 
 watch(
@@ -524,16 +532,52 @@ onBeforeUnmount(() => navObserver?.disconnect())
 }
 
 .bm-notice__menu a {
-    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 40px;
+    padding: 8px 10px 8px 12px;
     border-radius: 8px;
     color: #3d2985;
     text-decoration: none;
     white-space: nowrap;
     font-size: 14px;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
 .bm-notice__menu a:is(:hover, :focus-visible) {
     background: #f3efff;
+}
+
+.bm-notice__menu-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bm-notice__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    flex: 0 0 auto;
+    border: 1px solid rgb(232 101 138 / 22%);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    color: #d44770;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%);
+}
+
+.bm-notice__menu a:is(:hover, :focus-visible) .bm-notice__count {
+    border-color: rgb(212 71 112 / 30%);
+    background: linear-gradient(135deg, #ffe6ef, #ffd3df);
+    color: #bd3159;
 }
 
 .bm-bell__dot {
